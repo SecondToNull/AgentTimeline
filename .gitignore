@@ -1,0 +1,8 @@
+# Local desktop state and workspaces
+/tasks/
+.agent-timeline/
+node_modules/
+.DS_Store
+.env
+.env.*
+*.log

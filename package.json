@@ -1,0 +1,12 @@
+{
+  "name": "agent-timeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local desktop progress for long-running Codex, Qoder and Claude Code tasks",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "os": ["darwin", "win32"],
+  "bin": { "agent-timeline": "install.cjs" },
+  "files": ["install.cjs", "timeline.cjs", "agent-timeline/SKILL.md", "macos/", "windows/"],
+  "scripts": { "test": "node --test" }
+}
