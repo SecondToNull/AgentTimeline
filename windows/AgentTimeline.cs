@@ -462,6 +462,34 @@ internal sealed class Board : Form
     }
 }
 
+// Use the Unicode Shell interface so user profile paths work across system locales.
+[ComImport, Guid("000214F9-0000-0000-C000-000000000046")]
+[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+internal interface IShellLinkW
+{
+    void GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder name, int length, IntPtr find, uint flags);
+    void GetIDList(out IntPtr list);
+    void SetIDList(IntPtr list);
+    void GetDescription(IntPtr text, int length);
+    void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string text);
+    void GetWorkingDirectory(IntPtr path, int length);
+    void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string path);
+    void GetArguments(IntPtr args, int length);
+    void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string args);
+    void GetHotkey(out short hotkey);
+    void SetHotkey(short hotkey);
+    void GetShowCmd(out int command);
+    void SetShowCmd(int command);
+    void GetIconLocation(IntPtr path, int length, out int index);
+    void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string path, int index);
+    void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string path, uint reserved);
+    void Resolve(IntPtr parent, uint flags);
+    void SetPath([MarshalAs(UnmanagedType.LPWStr)] string target);
+}
+
+[ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+internal class ShellLink { }
+
 internal static class Program
 {
     [DllImport("user32.dll")]
@@ -470,6 +498,13 @@ internal static class Program
     [STAThread]
     static int Main(string[] args)
     {
+        if (args.Length == 3 && args[0] == "--shortcut")
+        {
+            var link = (IShellLinkW)new ShellLink();
+            link.SetPath(args[1]);
+            ((System.Runtime.InteropServices.ComTypes.IPersistFile)link).Save(args[2], true);
+            return 0;
+        }
         string root = AppDomain.CurrentDomain.BaseDirectory;
         string name = @"Local\AgentTimeline." + root.ToUpperInvariant().Replace('\\', '_');
         bool created;
