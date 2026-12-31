@@ -74,10 +74,9 @@ function prepareStartup(target) {
       '<key>RunAtLoad</key><true/></dict></plist>\n', { mode: 0o600 });
     exec('/usr/bin/plutil', ['-lint', target]);
   } else {
-    exec('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
-      '$ErrorActionPreference="Stop"; $link=(New-Object -ComObject WScript.Shell).CreateShortcut($env:AT_LINK);' +
-      '$link.TargetPath=$env:AT_BINARY; $link.Save()'],
-    { env: { ...process.env, AT_BINARY: binary, AT_LINK: target } });
+    const executable = path.join(path.dirname(target), product);
+    exec(executable, ['--shortcut', binary, target], { timeout: 15000 });
+    if (!fs.statSync(target).size) throw new Error('Could not create the startup shortcut.');
   }
 }
 

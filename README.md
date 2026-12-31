@@ -10,7 +10,7 @@
 npx -y https://codeload.github.com/SecondToNull/AgentTimeline/tar.gz/refs/heads/main
 ```
 
-需要 Node.js 18 或更高版本（含 npx）。macOS 14+ 需要 Xcode Command Line Tools，可用 `xcode-select --install` 安装。Windows 10/11 需要 .NET Framework 4.8 和 Windows PowerShell 5.1。安装器在当前用户目录编译原生程序，注册登录启动，并为三个工具写入个人技能。项目本身没有第三方 npm 运行依赖。
+需要 Node.js 18 或更高版本（含 npx）。macOS 14+ 需要 Xcode Command Line Tools，可用 `xcode-select --install` 安装。Windows 10/11 需要 .NET Framework 4.8。安装器在当前用户目录编译原生程序，注册登录启动，并为三个工具写入个人技能。项目本身没有第三方 npm 运行依赖。
 
 安装后新开一个会话。例如「帮我实现 CSV 导出，补上边界测试并验证结果，使用 agent-timeline 跟踪」。平时照常发任务，工具会根据技能描述自主判断是否跟踪长任务。简短问答和单步修改默认跳过。显式提到 `agent-timeline` 可以要求跟踪。
 
